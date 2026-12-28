@@ -1,0 +1,10 @@
+services:
+  bot:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      - ./bot.sqlite3:/srv/bot.sqlite3
+    restart: unless-stopped
