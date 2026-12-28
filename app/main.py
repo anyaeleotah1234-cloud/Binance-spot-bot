@@ -177,7 +177,8 @@ def scan_loop():
                         recent = c.execute("SELECT price FROM trades WHERE symbol=? AND side='BUY' ORDER BY created DESC LIMIT 1", (sym,)).fetchone()
                     if exists: continue
             if not recent or p < float(recent["price"]) * 0.998:                        execute_buy(sym, p, mode)
-                        
+                                     
+                    execute_buy       (sym, p, mode)
         except Exception as e:
             print("BOT LOOP ERROR:", str(e))
         stop_event.wait(POLL_SECONDS)
