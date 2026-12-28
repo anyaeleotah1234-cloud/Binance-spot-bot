@@ -176,7 +176,7 @@ def scan_loop():
                         exists = c.execute("SELECT 1 FROM positions WHERE symbol=?", (sym,)).fetchone()
                         recent = c.execute("SELECT price FROM trades WHERE symbol=? AND side='BUY' ORDER BY created DESC LIMIT 1", (sym,)).fetchone()
                     if exists: continue
-                    if recent and p < float(recent["price"]) * 0.998:
+                        if not recent or p < float(recent["price"]) * 0.998:
                         execute_buy(sym, p, mode)
                         break
         except Exception as e:
